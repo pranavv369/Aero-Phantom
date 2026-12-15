@@ -4,3 +4,5 @@ const {assert,html,server,worker,root,slice,game,roomRuntime,lobby}=require('./h
 test("city IDs are stable and unique",()=>{assert.equal(game('','CITIES.map(c=>c.id).join(",")'),'0,1,2');});
 
 test("city labels are present",()=>{assert.equal(game('','CITIES.map(c=>c.name).join(",")'),'Bangalore,Chennai,Kovai');});
+
+test("weather weights sum to one",()=>{assert(game('','CITIES.every(c=>Math.abs(c.weatherOdds.reduce((a,b)=>a+b,0)-1)<1e-8 && c.weatherOdds.every(v=>v>=0))'));});
