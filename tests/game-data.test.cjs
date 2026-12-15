@@ -26,3 +26,5 @@ test("camera configurations have valid horizons",()=>{assert(game('','CAMERAS.ev
 test("clamp respects both boundaries",()=>{assert.equal(game('','[clamp(-2,0,10),clamp(4,0,10),clamp(12,0,10)].join()'),'0,4,10');});
 
 test("linear interpolation reaches endpoints",()=>{assert.equal(game('','[lerp(10,20,0),lerp(10,20,.5),lerp(10,20,1)].join()'),'10,15,20');});
+
+test("seeded generator is reproducible",()=>{assert(game('const a=mulberry32(42),b=mulberry32(42);','Array.from({length:20},()=>a()===b()).every(Boolean)'));});
