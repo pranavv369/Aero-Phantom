@@ -24,3 +24,5 @@ test("mode IDs are unique",()=>{assert(game('','new Set(MODES.map(m=>m.id)).size
 test("camera configurations have valid horizons",()=>{assert(game('','CAMERAS.every(c=>c.F>0&&c.horizon>0&&c.horizon<1)'));});
 
 test("clamp respects both boundaries",()=>{assert.equal(game('','[clamp(-2,0,10),clamp(4,0,10),clamp(12,0,10)].join()'),'0,4,10');});
+
+test("linear interpolation reaches endpoints",()=>{assert.equal(game('','[lerp(10,20,0),lerp(10,20,.5),lerp(10,20,1)].join()'),'10,15,20');});
