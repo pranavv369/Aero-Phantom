@@ -8,3 +8,5 @@ test("city labels are present",()=>{assert.equal(game('','CITIES.map(c=>c.name).
 test("weather weights sum to one",()=>{assert(game('','CITIES.every(c=>Math.abs(c.weatherOdds.reduce((a,b)=>a+b,0)-1)<1e-8 && c.weatherOdds.every(v=>v>=0))'));});
 
 test("garage IDs match array indices",()=>{assert(game('','VEHICLES.length===18 && VEHICLES.every((v,i)=>v.id===i)'));});
+
+test("starter car is free",()=>{assert.equal(game('','VEHICLES[0].price'),0);});
