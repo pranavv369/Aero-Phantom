@@ -18,3 +18,5 @@ test("vehicle dimensions are positive",()=>{assert(game('','VEHICLES.every(v=>v.
 test("paint palette uses valid hex colors",()=>{assert(game('','PAINT_COLORS.every(c=>/^#[0-9a-f]{6}$/i.test(c))'));});
 
 test("rim palette uses valid hex colors",()=>{assert(game('','RIM_COLORS.every(c=>/^#[0-9a-f]{6}$/i.test(c))'));});
+
+test("mode IDs are unique",()=>{assert(game('','new Set(MODES.map(m=>m.id)).size===MODES.length'));});
