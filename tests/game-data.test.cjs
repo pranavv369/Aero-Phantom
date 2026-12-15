@@ -20,3 +20,5 @@ test("paint palette uses valid hex colors",()=>{assert(game('','PAINT_COLORS.eve
 test("rim palette uses valid hex colors",()=>{assert(game('','RIM_COLORS.every(c=>/^#[0-9a-f]{6}$/i.test(c))'));});
 
 test("mode IDs are unique",()=>{assert(game('','new Set(MODES.map(m=>m.id)).size===MODES.length'));});
+
+test("camera configurations have valid horizons",()=>{assert(game('','CAMERAS.every(c=>c.F>0&&c.horizon>0&&c.horizon<1)'));});
