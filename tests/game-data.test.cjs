@@ -22,3 +22,5 @@ test("rim palette uses valid hex colors",()=>{assert(game('','RIM_COLORS.every(c
 test("mode IDs are unique",()=>{assert(game('','new Set(MODES.map(m=>m.id)).size===MODES.length'));});
 
 test("camera configurations have valid horizons",()=>{assert(game('','CAMERAS.every(c=>c.F>0&&c.horizon>0&&c.horizon<1)'));});
+
+test("clamp respects both boundaries",()=>{assert.equal(game('','[clamp(-2,0,10),clamp(4,0,10),clamp(12,0,10)].join()'),'0,4,10');});
