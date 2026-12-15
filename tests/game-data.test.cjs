@@ -28,3 +28,5 @@ test("clamp respects both boundaries",()=>{assert.equal(game('','[clamp(-2,0,10)
 test("linear interpolation reaches endpoints",()=>{assert.equal(game('','[lerp(10,20,0),lerp(10,20,.5),lerp(10,20,1)].join()'),'10,15,20');});
 
 test("seeded generator is reproducible",()=>{assert(game('const a=mulberry32(42),b=mulberry32(42);','Array.from({length:20},()=>a()===b()).every(Boolean)'));});
+
+test("fresh save grants starter car and coins",()=>{assert(game('const s=defaultSave();','s.coins===250&&s.owned.join()==="0"&&s.selectedCar===0'));});
