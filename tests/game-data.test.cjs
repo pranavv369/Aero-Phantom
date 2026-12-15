@@ -10,3 +10,5 @@ test("weather weights sum to one",()=>{assert(game('','CITIES.every(c=>Math.abs(
 test("garage IDs match array indices",()=>{assert(game('','VEHICLES.length===18 && VEHICLES.every((v,i)=>v.id===i)'));});
 
 test("starter car is free",()=>{assert.equal(game('','VEHICLES[0].price'),0);});
+
+test("garage names are unique",()=>{assert(game('','new Set(VEHICLES.map(v=>v.name)).size===VEHICLES.length'));});
