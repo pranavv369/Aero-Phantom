@@ -16,3 +16,5 @@ test("garage names are unique",()=>{assert(game('','new Set(VEHICLES.map(v=>v.na
 test("vehicle dimensions are positive",()=>{assert(game('','VEHICLES.every(v=>v.hw>0&&v.len>0)'));});
 
 test("paint palette uses valid hex colors",()=>{assert(game('','PAINT_COLORS.every(c=>/^#[0-9a-f]{6}$/i.test(c))'));});
+
+test("rim palette uses valid hex colors",()=>{assert(game('','RIM_COLORS.every(c=>/^#[0-9a-f]{6}$/i.test(c))'));});
