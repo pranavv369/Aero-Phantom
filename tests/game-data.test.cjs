@@ -30,3 +30,5 @@ test("linear interpolation reaches endpoints",()=>{assert.equal(game('','[lerp(1
 test("seeded generator is reproducible",()=>{assert(game('const a=mulberry32(42),b=mulberry32(42);','Array.from({length:20},()=>a()===b()).every(Boolean)'));});
 
 test("fresh save grants starter car and coins",()=>{assert(game('const s=defaultSave();','s.coins===250&&s.owned.join()==="0"&&s.selectedCar===0'));});
+
+test("save migration removes invalid garage IDs",()=>{assert(game('localStorage.setItem(STORAGE_KEY,JSON.stringify({owned:[0,0,999],selectedCar:999}));loadSave();','SAVE.owned.join()==="0"&&SAVE.selectedCar===0'));});
