@@ -12,3 +12,5 @@ test("garage IDs match array indices",()=>{assert(game('','VEHICLES.length===18 
 test("starter car is free",()=>{assert.equal(game('','VEHICLES[0].price'),0);});
 
 test("garage names are unique",()=>{assert(game('','new Set(VEHICLES.map(v=>v.name)).size===VEHICLES.length'));});
+
+test("vehicle dimensions are positive",()=>{assert(game('','VEHICLES.every(v=>v.hw>0&&v.len>0)'));});
