@@ -18,16 +18,16 @@ function action(b){
  }else{p=room.players.find(v=>v.key===b.key);if(!p)reject('Room expired');}
  const host=room.players.find(v=>!v.left)===p;p.seen=now;if(b.op==='sync'&&room.phase==='race'&&!p.quit)p.left=false;
  if(b.op==='map'&&host&&room.phase==='lobby'&&[0,1,2].includes(b.city)){room.city=b.city;room.players.forEach(v=>v.ready=false);}
- if(b.op==='ready'&&room.phase==='lobby')p.ready=!p.ready;
+ if(b.op==='ready'&&room.phase==='lobby')p.ready=typeof b.ready==='boolean'?b.ready:!p.ready;
  if(b.op==='start'&&host&&room.phase==='lobby'){
    if(room.players.length<2||room.players.some(v=>!v.ready))reject('All racers must be ready');
-   room.phase='race';room.start=now+3500;room.lanes=room.players.length+2;room.players.forEach((v,i)=>{v.x=(i-(room.lanes-1)/2)*3.4;v.speed=0;});
+   room.phase='race';room.start=now+4500;room.lanes=room.players.length+2;room.players.forEach((v,i)=>{v.x=(i-(room.lanes-1)/2)*3.4;v.speed=0;});
  }
  if(b.op==='sync'&&room.phase==='race'&&now>=room.start&&!p.finish&&!p.left){
    const elapsed=(now-room.start)/1000;
    const z=Math.min(limit,p.z+Math.max(0,now-(p.tick||room.start))*.11+1,Number(b.z));
    if(Number.isFinite(z)){p.z=Math.max(p.z,z);p.tick=now;}
-   p.speed=Math.max(0,Math.min(110,Number(b.speed)||0));p.x=Math.max(-16,Math.min(16,Number(b.x)||0));p.y=Math.max(0,Math.min(20,Number(b.y)||0));
+   for(const f of ['boostPower', 'jetValve', 'liftValve', 'liftLoad', 'vectorBank', 'yaw', 'roll', 'pitch']){const n=Number(b[f]);p[f]=Number.isFinite(n)?Math.max(-10,Math.min(10,n)):0;}p.speed=Math.max(0,Math.min(110,Number(b.speed)||0));p.x=Math.max(-16,Math.min(16,Number(b.x)||0));p.y=Math.max(0,Math.min(20,Number(b.y)||0));
    if(Number.isInteger(b.hit)&&b.hit>=0&&95+b.hit*60<=limit&&Math.abs(95+b.hit*60+elapsed*13-p.z)<55)room.removed.add(b.hit);
    if(p.z>=limit){p.finish=now-room.start;p.speed=0;room.closeAt??=now+45000;}
  }
@@ -36,9 +36,9 @@ function action(b){
  if(room.phase==='race'&&(now>=room.closeAt||room.players.every(v=>v.finish||v.left)))room.phase='results';
  if(room.phase==='lobby')room.players=room.players.filter(v=>!v.left);
  if(b.op==='rematch'&&host&&room.phase==='results'){
-   room.phase='lobby';delete room.closeAt;room.players=room.players.filter(v=>!v.left);room.removed.clear();room.players.forEach(v=>Object.assign(v,{ready:false,z:0,y:0,finish:0,tick:0}));
+   room.phase='lobby';delete room.closeAt;delete room.start;room.players=room.players.filter(v=>!v.left);room.removed.clear();room.players.forEach(v=>Object.assign(v,{ready:false,z:0,y:0,finish:0,tick:0}));
  }
- return {code:room.code,key:p.key,id:p.id,host:room.players.find(v=>!v.left)===p,city:room.city,phase:room.phase,lanes:room.lanes,elapsed:now-(room.start||now),removed:[...room.removed],players:room.players.map(({id,name,car,color,finishType,rim,stripes,glass,numberText,raceNum,wing,speed,z,x,y,finish,ready,left,tick})=>({ageMs:tick?Math.max(0,now-tick):0,id,name,car,color,finishType,rim,stripes,glass,numberText,raceNum,wing,speed,z,x,y,finish,ready,left}))};
+ return {code:room.code,key:p.key,id:p.id,host:room.players.find(v=>!v.left)===p,city:room.city,phase:room.phase,lanes:room.lanes,elapsed:now-(room.start||now),serverTime:now,startAt:room.start||0,removed:[...room.removed],players:room.players.map(({id,name,car,color,finishType,rim,stripes,glass,numberText,raceNum,wing,speed,z,x,y,boostPower,jetValve,liftValve,liftLoad,vectorBank,yaw,roll,pitch,finish,ready,left,tick})=>({ageMs:tick?Math.max(0,now-tick):0,id,name,car,color,finishType,rim,stripes,glass,numberText,raceNum,wing,speed,z,x,y,boostPower,jetValve,liftValve,liftLoad,vectorBank,yaw,roll,pitch,finish,ready,left}))};
 }
 setInterval(()=>{for(const [k,r] of rooms)if(!r.players.some(p=>Date.now()-p.seen<90000))rooms.delete(k)},30000).unref();
 http.createServer(async(req,res)=>{
