@@ -8,3 +8,5 @@ test("second player joins as guest",()=>{const {a,b}=lobby();assert.equal(b.host
 test("unknown rooms are rejected",()=>{assert.throws(()=>roomRuntime().call({op:'join',code:'BAD'}),/Room not found/);});
 
 test("invalid player keys are rejected",()=>{const {r,a}=lobby();assert.throws(()=>r.call({op:'ready',code:a.code,key:'bad'}),/Room expired/);});
+
+test("room capacity is four racers",()=>{const {r,a}=lobby();for(let i=0;i<2;i++)r.call({op:'join',code:a.code});assert.throws(()=>r.call({op:'join',code:a.code}),/Room full/);});
