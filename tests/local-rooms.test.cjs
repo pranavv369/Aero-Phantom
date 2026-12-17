@@ -18,3 +18,5 @@ test("invalid car and paint use defaults",()=>{const a=roomRuntime().call({op:'c
 test("ready operation toggles state",()=>{const {a,op}=lobby();assert.equal(op(a,'ready').players[0].ready,true);assert.equal(op(a,'ready').players[0].ready,false);});
 
 test("guest cannot select map",()=>{const {b,op}=lobby();assert.equal(op(b,'map',{city:2}).city,0);});
+
+test("host map change resets readiness",()=>{const {a,b,op}=lobby();op(a,'ready');op(b,'ready');const res=op(a,'map',{city:2});assert.equal(res.city,2);assert(res.players.every(p=>!p.ready));});
