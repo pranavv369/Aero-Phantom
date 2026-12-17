@@ -14,3 +14,5 @@ test("room capacity is four racers",()=>{const {r,a}=lobby();for(let i=0;i<2;i++
 test("driver name strips markup characters",()=>{const a=roomRuntime().call({op:'create',name:'<A>&'});assert.equal(a.players[0].name,'A');});
 
 test("invalid car and paint use defaults",()=>{const a=roomRuntime().call({op:'create',car:99,color:'invalid'});assert.equal(a.players[0].car,0);assert.equal(a.players[0].color,'#f1f5f9');});
+
+test("ready operation toggles state",()=>{const {a,op}=lobby();assert.equal(op(a,'ready').players[0].ready,true);assert.equal(op(a,'ready').players[0].ready,false);});
