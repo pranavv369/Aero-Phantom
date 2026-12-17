@@ -4,3 +4,5 @@ const {assert,html,server,worker,root,slice,game,roomRuntime,lobby}=require('./h
 test("room creation returns a lobby and host",()=>{const r=roomRuntime();const a=r.call({op:'create'});assert.match(a.code,/^[0-9A-F]{8}$/);assert.equal(a.phase,'lobby');assert.equal(a.host,true);});
 
 test("second player joins as guest",()=>{const {a,b}=lobby();assert.equal(b.host,false);assert.notEqual(a.key,b.key);assert.equal(b.players.length,2);});
+
+test("unknown rooms are rejected",()=>{assert.throws(()=>roomRuntime().call({op:'join',code:'BAD'}),/Room not found/);});
