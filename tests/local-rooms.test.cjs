@@ -6,3 +6,5 @@ test("room creation returns a lobby and host",()=>{const r=roomRuntime();const a
 test("second player joins as guest",()=>{const {a,b}=lobby();assert.equal(b.host,false);assert.notEqual(a.key,b.key);assert.equal(b.players.length,2);});
 
 test("unknown rooms are rejected",()=>{assert.throws(()=>roomRuntime().call({op:'join',code:'BAD'}),/Room not found/);});
+
+test("invalid player keys are rejected",()=>{const {r,a}=lobby();assert.throws(()=>r.call({op:'ready',code:a.code,key:'bad'}),/Room expired/);});
