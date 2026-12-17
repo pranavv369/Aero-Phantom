@@ -20,3 +20,5 @@ test("ready operation toggles state",()=>{const {a,op}=lobby();assert.equal(op(a
 test("guest cannot select map",()=>{const {b,op}=lobby();assert.equal(op(b,'map',{city:2}).city,0);});
 
 test("host map change resets readiness",()=>{const {a,b,op}=lobby();op(a,'ready');op(b,'ready');const res=op(a,'map',{city:2});assert.equal(res.city,2);assert(res.players.every(p=>!p.ready));});
+
+test("start requires all players ready",()=>{const {a,op}=lobby();assert.throws(()=>op(a,'start'),/All racers must be ready/);});
