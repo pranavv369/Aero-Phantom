@@ -24,3 +24,5 @@ test("host map change resets readiness",()=>{const {a,b,op}=lobby();op(a,'ready'
 test("start requires all players ready",()=>{const {a,op}=lobby();assert.throws(()=>op(a,'start'),/All racers must be ready/);});
 
 test("ready racers can start a race",()=>{const {a,b,op}=lobby();op(a,'ready');op(b,'ready');const res=op(a,'start');assert.equal(res.phase,'race');assert.equal(res.lanes,4);});
+
+test("leaving lobby transfers host",()=>{const {a,b,op}=lobby();op(a,'leave');const res=op(b,'ready');assert.equal(res.host,true);assert.equal(res.players.length,1);});
