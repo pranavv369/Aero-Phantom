@@ -16,3 +16,5 @@ test("driver name strips markup characters",()=>{const a=roomRuntime().call({op:
 test("invalid car and paint use defaults",()=>{const a=roomRuntime().call({op:'create',car:99,color:'invalid'});assert.equal(a.players[0].car,0);assert.equal(a.players[0].color,'#f1f5f9');});
 
 test("ready operation toggles state",()=>{const {a,op}=lobby();assert.equal(op(a,'ready').players[0].ready,true);assert.equal(op(a,'ready').players[0].ready,false);});
+
+test("guest cannot select map",()=>{const {b,op}=lobby();assert.equal(op(b,'map',{city:2}).city,0);});
