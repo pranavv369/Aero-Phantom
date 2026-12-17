@@ -10,3 +10,5 @@ test("unknown rooms are rejected",()=>{assert.throws(()=>roomRuntime().call({op:
 test("invalid player keys are rejected",()=>{const {r,a}=lobby();assert.throws(()=>r.call({op:'ready',code:a.code,key:'bad'}),/Room expired/);});
 
 test("room capacity is four racers",()=>{const {r,a}=lobby();for(let i=0;i<2;i++)r.call({op:'join',code:a.code});assert.throws(()=>r.call({op:'join',code:a.code}),/Room full/);});
+
+test("driver name strips markup characters",()=>{const a=roomRuntime().call({op:'create',name:'<A>&'});assert.equal(a.players[0].name,'A');});
