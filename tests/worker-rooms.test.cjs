@@ -8,3 +8,5 @@ test("worker room codes have expected format",()=>{assert.match(roomRuntime('wor
 test("worker public player records omit keys",()=>{const {b}=lobby('worker');assert(b.players.every(p=>!Object.hasOwn(p,'key')));});
 
 test("worker rejects invalid room keys",()=>{const {r,a}=lobby('worker');assert.throws(()=>r.call({op:'ready',code:a.code,key:'no'}),/Room expired/);});
+
+test("worker preserves permitted paint",()=>{const a=roomRuntime('worker').call({op:'create',color:'#abcdef'});assert.equal(a.players[0].color,'#abcdef');});
