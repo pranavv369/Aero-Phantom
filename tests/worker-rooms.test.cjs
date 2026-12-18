@@ -14,3 +14,5 @@ test("worker preserves permitted paint",()=>{const a=roomRuntime('worker').call(
 test("worker validates finish type",()=>{const a=roomRuntime('worker').call({op:'create',finishType:'invalid'});assert.equal(a.players[0].finishType,'gloss');});
 
 test("worker retains numeric race number",()=>{const a=roomRuntime('worker').call({op:'create',numberText:'123',raceNum:true});assert.equal(a.players[0].numberText,'123');assert.equal(a.players[0].raceNum,true);});
+
+test("worker rejects nonnumeric race number",()=>{const a=roomRuntime('worker').call({op:'create',numberText:'abc'});assert.equal(a.players[0].numberText,undefined);});
