@@ -6,3 +6,5 @@ test("worker returns host and guest identities",()=>{const {a,b}=lobby('worker')
 test("worker room codes have expected format",()=>{assert.match(roomRuntime('worker').call({op:'create'}).code,/^[A-F0-9]{8}$/);});
 
 test("worker public player records omit keys",()=>{const {b}=lobby('worker');assert(b.players.every(p=>!Object.hasOwn(p,'key')));});
+
+test("worker rejects invalid room keys",()=>{const {r,a}=lobby('worker');assert.throws(()=>r.call({op:'ready',code:a.code,key:'no'}),/Room expired/);});
