@@ -22,3 +22,5 @@ test("worker requires two racers",()=>{const r=roomRuntime('worker'),a=r.call({o
 test("worker map change clears ready flags",()=>{const {a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');assert(op(a,'map',{city:1}).players.every(p=>!p.ready));});
 
 test("worker ignores movement before countdown",()=>{const {a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');op(a,'start');assert.equal(op(a,'sync',{z:100}).players[0].z,0);});
+
+test("worker clamps race speed and positions",()=>{const {r,a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');op(a,'start');r.advance(5000);const p=op(a,'sync',{z:20,speed:999,x:99,y:99}).players[0];assert.equal(p.speed,110);assert.equal(p.x,16);assert.equal(p.y,20);});
