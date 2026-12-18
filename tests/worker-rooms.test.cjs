@@ -20,3 +20,5 @@ test("worker rejects nonnumeric race number",()=>{const a=roomRuntime('worker').
 test("worker requires two racers",()=>{const r=roomRuntime('worker'),a=r.call({op:'create'});r.call({op:'ready',code:a.code,key:a.key});assert.throws(()=>r.call({op:'start',code:a.code,key:a.key}),/All racers/);});
 
 test("worker map change clears ready flags",()=>{const {a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');assert(op(a,'map',{city:1}).players.every(p=>!p.ready));});
+
+test("worker ignores movement before countdown",()=>{const {a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');op(a,'start');assert.equal(op(a,'sync',{z:100}).players[0].z,0);});
