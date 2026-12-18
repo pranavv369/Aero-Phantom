@@ -12,3 +12,5 @@ test("worker rejects invalid room keys",()=>{const {r,a}=lobby('worker');assert.
 test("worker preserves permitted paint",()=>{const a=roomRuntime('worker').call({op:'create',color:'#abcdef'});assert.equal(a.players[0].color,'#abcdef');});
 
 test("worker validates finish type",()=>{const a=roomRuntime('worker').call({op:'create',finishType:'invalid'});assert.equal(a.players[0].finishType,'gloss');});
+
+test("worker retains numeric race number",()=>{const a=roomRuntime('worker').call({op:'create',numberText:'123',raceNum:true});assert.equal(a.players[0].numberText,'123');assert.equal(a.players[0].raceNum,true);});
