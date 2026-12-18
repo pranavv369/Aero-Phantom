@@ -16,3 +16,5 @@ test("worker validates finish type",()=>{const a=roomRuntime('worker').call({op:
 test("worker retains numeric race number",()=>{const a=roomRuntime('worker').call({op:'create',numberText:'123',raceNum:true});assert.equal(a.players[0].numberText,'123');assert.equal(a.players[0].raceNum,true);});
 
 test("worker rejects nonnumeric race number",()=>{const a=roomRuntime('worker').call({op:'create',numberText:'abc'});assert.equal(a.players[0].numberText,undefined);});
+
+test("worker requires two racers",()=>{const r=roomRuntime('worker'),a=r.call({op:'create'});r.call({op:'ready',code:a.code,key:a.key});assert.throws(()=>r.call({op:'start',code:a.code,key:a.key}),/All racers/);});
