@@ -26,3 +26,5 @@ test("worker ignores movement before countdown",()=>{const {a,b,op}=lobby('worke
 test("worker clamps race speed and positions",()=>{const {r,a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');op(a,'start');r.advance(5000);const p=op(a,'sync',{z:20,speed:999,x:99,y:99}).players[0];assert.equal(p.speed,110);assert.equal(p.x,16);assert.equal(p.y,20);});
 
 test("worker does not allow backwards progress",()=>{const {r,a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');op(a,'start');r.advance(5000);op(a,'sync',{z:20});r.advance(100);assert.equal(op(a,'sync',{z:1}).players[0].z,20);});
+
+test("worker rejects joining active race",()=>{const {r,a,b,op}=lobby('worker');op(a,'ready');op(b,'ready');op(a,'start');assert.throws(()=>r.call({op:'join',code:a.code}),/Room full or racing/);});
