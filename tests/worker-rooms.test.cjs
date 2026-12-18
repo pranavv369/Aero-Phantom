@@ -10,3 +10,5 @@ test("worker public player records omit keys",()=>{const {b}=lobby('worker');ass
 test("worker rejects invalid room keys",()=>{const {r,a}=lobby('worker');assert.throws(()=>r.call({op:'ready',code:a.code,key:'no'}),/Room expired/);});
 
 test("worker preserves permitted paint",()=>{const a=roomRuntime('worker').call({op:'create',color:'#abcdef'});assert.equal(a.players[0].color,'#abcdef');});
+
+test("worker validates finish type",()=>{const a=roomRuntime('worker').call({op:'create',finishType:'invalid'});assert.equal(a.players[0].finishType,'gloss');});
