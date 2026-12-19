@@ -16,3 +16,5 @@ test("decorative canvases are hidden from assistive technology",()=>{for(const i
 test("client declares reduced motion preference styling",()=>{assert.match(html,/prefers-reduced-motion:reduce/);});
 
 test("client contains keyboard focus styling",()=>{assert.match(html,/\.btn:focus-visible/);});
+
+test("audio attribution notice is retained",()=>{assert(html.includes('Audio attribution')&&html.includes('CC BY 3.0'));});
