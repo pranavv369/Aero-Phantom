@@ -12,3 +12,5 @@ test("game HTML declares its title and language",()=>{assert.match(html,/<html l
 test("game layers have distinct canvas IDs",()=>{for(const id of ['c','world','effects'])assert.equal((html.match(new RegExp('<canvas id="'+id+'"','g'))||[]).length,1);});
 
 test("decorative canvases are hidden from assistive technology",()=>{for(const id of ['world','effects'])assert.match(html,new RegExp('<canvas id="'+id+'" aria-hidden="true"'));});
+
+test("client declares reduced motion preference styling",()=>{assert.match(html,/prefers-reduced-motion:reduce/);});
