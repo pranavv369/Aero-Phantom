@@ -26,3 +26,5 @@ test("worker declares database room table and revisions",()=>{assert(worker.incl
 test("worker declares no-store room responses",()=>{assert(worker.includes("'Cache-Control':'no-store'"));});
 
 test("local server documents configurable port in source",()=>{assert(server.includes('process.env.PORT||8442'));});
+
+test("worker serves an embedded Aero Phantom page",()=>{const page=JSON.parse(worker.slice(worker.indexOf('const page=')+11).trim().replace(/;$/,''));assert.match(page,/<title>Aero Phantom<\/title>/);assert(page.includes("fetch('/room"));});
