@@ -10,3 +10,5 @@ test("inline game script parses as JavaScript",()=>{new (require('node:vm').Scri
 test("game HTML declares its title and language",()=>{assert.match(html,/<html lang="en">/);assert.match(html,/<title>Aero Phantom<\/title>/);});
 
 test("game layers have distinct canvas IDs",()=>{for(const id of ['c','world','effects'])assert.equal((html.match(new RegExp('<canvas id="'+id+'"','g'))||[]).length,1);});
+
+test("decorative canvases are hidden from assistive technology",()=>{for(const id of ['world','effects'])assert.match(html,new RegExp('<canvas id="'+id+'" aria-hidden="true"'));});
