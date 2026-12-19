@@ -14,3 +14,5 @@ test("game layers have distinct canvas IDs",()=>{for(const id of ['c','world','e
 test("decorative canvases are hidden from assistive technology",()=>{for(const id of ['world','effects'])assert.match(html,new RegExp('<canvas id="'+id+'" aria-hidden="true"'));});
 
 test("client declares reduced motion preference styling",()=>{assert.match(html,/prefers-reduced-motion:reduce/);});
+
+test("client contains keyboard focus styling",()=>{assert.match(html,/\.btn:focus-visible/);});
