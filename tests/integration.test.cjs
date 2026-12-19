@@ -18,3 +18,5 @@ test("client declares reduced motion preference styling",()=>{assert.match(html,
 test("client contains keyboard focus styling",()=>{assert.match(html,/\.btn:focus-visible/);});
 
 test("audio attribution notice is retained",()=>{assert(html.includes('Audio attribution')&&html.includes('CC BY 3.0'));});
+
+test("client and local server share room route",()=>{assert(html.includes("fetch('/room")&&server.includes("req.url==='/room'"));});
