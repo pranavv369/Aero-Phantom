@@ -24,3 +24,5 @@ test("client and local server share room route",()=>{assert(html.includes("fetch
 test("worker declares database room table and revisions",()=>{assert(worker.includes('CREATE TABLE IF NOT EXISTS live_rooms')&&worker.includes('rev=rev+1'));});
 
 test("worker declares no-store room responses",()=>{assert(worker.includes("'Cache-Control':'no-store'"));});
+
+test("local server documents configurable port in source",()=>{assert(server.includes('process.env.PORT||8442'));});
