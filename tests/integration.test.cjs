@@ -20,3 +20,5 @@ test("client contains keyboard focus styling",()=>{assert.match(html,/\.btn:focu
 test("audio attribution notice is retained",()=>{assert(html.includes('Audio attribution')&&html.includes('CC BY 3.0'));});
 
 test("client and local server share room route",()=>{assert(html.includes("fetch('/room")&&server.includes("req.url==='/room'"));});
+
+test("worker declares database room table and revisions",()=>{assert(worker.includes('CREATE TABLE IF NOT EXISTS live_rooms')&&worker.includes('rev=rev+1'));});
